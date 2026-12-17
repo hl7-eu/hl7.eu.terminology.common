@@ -2,7 +2,7 @@ CodeSystem: EDQM
 Id: edqm
 Title: "EDQM"
 Description: "EDQM"
-* ^version = "2026-10-13"
+* ^version = "2026-12-15"
 * ^status = #active
 * ^experimental = false
 * ^caseSensitive = true
@@ -16,9 +16,23 @@ Description: "EDQM"
 * ^property[=].type = #code
 
 * ^property[+].code = #status
-* ^property[=].description = "Concept status"
+* ^property[=].description = "Concept status: active (EDQM Current), retired (EDQM Deprecated or Rejected, no longer permitted for use) or draft (EDQM Pending, not yet permitted for use)"
 * ^property[=].uri = "http://hl7.org/fhir/concept-properties#status"
 * ^property[=].type = #code
+
+* ^property[+].code = #inactive
+* ^property[=].description = "True if the concept is not permitted for use (EDQM status Deprecated, Rejected or Pending)"
+* ^property[=].uri = "http://hl7.org/fhir/concept-properties#inactive"
+* ^property[=].type = #boolean
+
+* ^property[+].code = #edqm-status
+* ^property[=].description = "Concept status as published by EDQM (Current, Deprecated, Rejected, Pending)"
+* ^property[=].type = #code
+
+* ^property[+].code = #notSelectable
+* ^property[=].description = "True for the helper codes (classes, domains, statuses) that are used as property values and are not EDQM terms"
+* ^property[=].uri = "http://hl7.org/fhir/concept-properties#notSelectable"
+* ^property[=].type = #boolean
 
 //links to concepts of each class
 
@@ -100,42 +114,97 @@ Description: "EDQM"
 * ^property[=].type = #code
 
 
+//helper codes (classes, domains, statuses) are used as property values only: they are not EDQM terms and are not selectable
 //classes
 
 * #SOM "state of matter" "state of matter"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 * #BDF "basic dose form" "basic dose form"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 * #RCA "release characteristics" "release characteristics"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 * #TRA "transformation" "transformation"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 * #ISI "intended site" "intended site"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 * #AME "administration method" "administration method"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 * #PDF "pharmaceutical dose form" "pharmaceutical dose form"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 * #UOP "unit of presentation" "unit of presentation"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 * #ROA "route of administration" "route of administration"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 * #PAC "packaging category" "packaging category"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 * #CON "container" "container"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 * #CLO "closure" "closure"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 * #DEV "administration device" "administration device"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 * #CDF "combined pharmaceutical dose form" "combined pharmaceutical dose form"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 * #PFT "patient-friendly term" "patient-friendly term"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 * #CMT "combined term" "combined term"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 * #CMP "combination pack" "combination pack"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 * #MAP "mapping" "mapping"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 * #FIL "Filter label" "Filter label"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 
 //domains
 
 
 * #H+V "Human and Veterinary" "Human and Veterinary"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 * #V "Veterinary only" "Veterinary only"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 * #H "Human only" "Human only"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 
 //statuses
 
 
+
+
 * #C "Current" "Current"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 * #D "Deprecated" "Deprecated"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 * #R "Rejected" "Rejected"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 * #P "Pending" "Pending"
+  * ^property[+].code = #notSelectable
+  * ^property[=].valueBoolean = true
 
 
 * #0097 "Solid"  
@@ -143,6 +212,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #SOM "state of matter"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -209,6 +282,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #SOM "state of matter"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -237,6 +314,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #SOM "state of matter"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -275,6 +356,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #SOM "state of matter"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -291,6 +376,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #SOM "state of matter"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -319,11 +408,17 @@ Description: "EDQM"
 
 
 
+
+
 * #0049 "Block" 
   * ^definition = "A type of solid pharmaceutical dose form consisting of a large, compact mass, usually formed by compression of the component material into a cuboid or similar shape."
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -337,6 +432,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -350,6 +449,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -393,6 +496,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -412,6 +519,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -477,6 +588,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -492,6 +607,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -513,6 +632,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -576,6 +699,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -591,6 +718,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -606,6 +737,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -647,6 +782,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -660,6 +799,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -677,6 +820,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -690,6 +837,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -705,6 +856,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -718,6 +873,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -733,6 +892,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -920,6 +1083,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -945,6 +1112,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -958,6 +1129,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1053,6 +1228,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1068,6 +1247,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1093,6 +1276,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1114,6 +1301,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1167,6 +1358,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1208,6 +1403,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1233,6 +1432,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1246,6 +1449,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1259,6 +1466,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1338,6 +1549,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1367,6 +1582,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1442,6 +1661,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1457,6 +1680,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1476,6 +1703,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1719,6 +1950,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1744,6 +1979,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1851,6 +2090,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1864,6 +2107,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1891,6 +2138,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1908,6 +2159,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1921,6 +2176,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1936,6 +2195,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -1949,6 +2212,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1968,6 +2235,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1981,6 +2252,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -1998,6 +2273,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -2017,6 +2296,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -2034,6 +2317,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -2049,6 +2336,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -2062,6 +2353,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -2075,6 +2370,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -2090,6 +2389,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #BDF "basic dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -2103,11 +2406,17 @@ Description: "EDQM"
 
 
 
+
+
 * #0044 "Delayed" 
   * ^definition = "Release of the substance(s) at a later time than would be achieved with a conventional-release product, achieved by a special formulation design and/or manufacturing method; enteric-coated and other gastro-resistant products are included."
   * ^property[+].code = #class
   * ^property[=].valueCode = #RCA "release characteristics"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -2141,6 +2450,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #RCA "release characteristics"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -2276,6 +2589,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #RCA "release characteristics"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -2303,6 +2620,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #RCA "release characteristics"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -3354,9 +3675,15 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #RCA "release characteristics"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
+
+
 
 
 
@@ -3368,6 +3695,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #TRA "transformation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -3467,6 +3798,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #TRA "transformation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -3596,6 +3931,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #TRA "transformation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -3751,6 +4090,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #TRA "transformation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -3856,6 +4199,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #TRA "transformation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -4667,6 +5014,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #TRA "transformation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -4684,11 +5035,17 @@ Description: "EDQM"
 
 
 
+
+
 * #0021 "Auricular" 
   * ^definition = "Relating to the ear as the intended site of administration, usually where the pharmaceutical product is intended for action in the auditory canal (external auditory meatus)."
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -4748,6 +5105,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -4921,6 +5282,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -4966,6 +5331,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -5007,6 +5376,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -5038,6 +5411,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -5061,6 +5438,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -5088,6 +5469,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -5129,6 +5514,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -5208,6 +5597,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -5279,6 +5672,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -5542,6 +5939,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -5663,6 +6064,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -5870,6 +6275,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -5969,6 +6378,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -6026,6 +6439,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -6079,6 +6496,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -6150,6 +6571,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -6163,6 +6588,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -6174,6 +6603,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -6191,6 +6624,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -6202,6 +6639,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -6221,6 +6662,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -6238,6 +6683,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -6297,6 +6746,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -6318,6 +6771,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -6347,6 +6804,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ISI "intended site"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -6364,11 +6825,17 @@ Description: "EDQM"
 
 
 
+
+
 * #0004 "Administration" 
   * ^definition = "Administration of a pharmaceutical product by one of a variety of non-specific methods. To be used only where a more-specific term does not apply."
   * ^property[+].code = #class
   * ^property[=].valueCode = #AME "administration method"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -6556,6 +7023,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #AME "administration method"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -6821,6 +7292,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #AME "administration method"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -6864,6 +7339,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #AME "administration method"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -6897,6 +7376,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #AME "administration method"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -6918,6 +7401,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #AME "administration method"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -6989,6 +7476,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #AME "administration method"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -7068,6 +7559,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #AME "administration method"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -7175,6 +7670,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #AME "administration method"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -7240,6 +7739,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #AME "administration method"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -7337,6 +7840,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #AME "administration method"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -7350,6 +7857,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #AME "administration method"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -7399,6 +7910,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #AME "administration method"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -7496,6 +8011,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #AME "administration method"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -7513,6 +8032,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #AME "administration method"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -7744,6 +8267,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #AME "administration method"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -7791,6 +8318,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #AME "administration method"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -7804,6 +8335,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #AME "administration method"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -7833,6 +8368,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #AME "administration method"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -7876,11 +8415,17 @@ Description: "EDQM"
 
 
 
+
+
 * #10100500 "Concentrate for oral suspension" 
   * ^definition = "Liquid preparation intended to be diluted in the specified liquid to obtain an oral suspension."
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -7958,6 +8503,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -8049,6 +8598,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -8140,6 +8693,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -8231,6 +8788,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -8318,6 +8879,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -8421,6 +8986,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -8532,6 +9101,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -8623,6 +9196,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -8710,6 +9287,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -8799,6 +9380,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -8894,6 +9479,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -8991,6 +9580,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -9080,6 +9673,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -9171,6 +9768,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -9252,6 +9853,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -9343,6 +9948,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -9432,6 +10041,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -9519,6 +10132,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -9610,6 +10227,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -9697,6 +10318,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -9770,6 +10395,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -9859,6 +10488,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -9954,6 +10587,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -10041,6 +10678,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -10138,6 +10779,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -10233,6 +10878,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -10326,6 +10975,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -10415,6 +11068,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -10504,6 +11161,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -10591,6 +11252,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -10678,6 +11343,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -10769,6 +11438,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -10860,6 +11533,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -10949,6 +11626,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -11038,6 +11719,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -11125,6 +11810,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -11214,6 +11903,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -11303,6 +11996,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -11390,6 +12087,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -11477,6 +12178,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -11574,6 +12279,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -11663,6 +12372,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -11764,6 +12477,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -11855,6 +12572,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -11942,6 +12663,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -12031,6 +12756,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -12122,6 +12851,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -12209,6 +12942,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -12296,6 +13033,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -12385,6 +13126,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -12474,6 +13219,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -12563,6 +13312,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -12598,6 +13351,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -12691,6 +13448,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -12774,6 +13535,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -12857,6 +13622,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -12936,6 +13705,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -13019,6 +13792,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -13102,6 +13879,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -13179,6 +13960,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -13266,6 +14051,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -13353,6 +14142,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -13440,6 +14233,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -13527,6 +14324,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -13616,6 +14417,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -13705,6 +14510,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -13792,6 +14601,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -13877,6 +14690,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -13956,6 +14773,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -14035,6 +14856,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -14114,6 +14939,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -14197,6 +15026,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -14278,6 +15111,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -14359,6 +15196,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -14440,6 +15281,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -14527,6 +15372,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -14614,6 +15463,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -14701,6 +15554,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -14788,6 +15645,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -14875,6 +15736,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -14952,6 +15817,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -15037,6 +15906,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -15114,6 +15987,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -15203,6 +16080,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -15290,6 +16171,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -15379,6 +16264,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -15456,6 +16345,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -15543,6 +16436,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -15630,6 +16527,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -15719,6 +16620,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -15804,6 +16709,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -15891,6 +16800,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -15974,6 +16887,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -16059,6 +16976,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -16136,6 +17057,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -16225,6 +17150,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -16312,6 +17241,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -16395,6 +17328,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -16482,6 +17419,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -16571,6 +17512,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -16660,6 +17605,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -16749,6 +17698,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -16834,6 +17787,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -16919,6 +17876,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -17004,6 +17965,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -17081,6 +18046,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -17158,6 +18127,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -17251,6 +18224,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -17346,6 +18323,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -17441,6 +18422,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -17532,6 +18517,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -17619,6 +18608,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -17706,6 +18699,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -17793,6 +18790,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -17880,6 +18881,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -17969,6 +18974,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -18058,6 +19067,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -18147,6 +19160,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -18234,6 +19251,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -18331,6 +19352,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -18420,6 +19445,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -18499,6 +19528,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -18588,6 +19621,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -18677,6 +19714,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -18764,6 +19805,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -18843,6 +19888,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -18930,6 +19979,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -19007,6 +20060,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -19092,6 +20149,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -19179,6 +20240,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -19266,6 +20331,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -19303,6 +20372,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -19392,6 +20465,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -19477,6 +20554,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -19560,6 +20641,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -19647,6 +20732,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -19726,6 +20815,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -19795,6 +20888,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -19876,6 +20973,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -19957,6 +21058,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -20042,6 +21147,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -20127,6 +21236,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -20212,6 +21325,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -20295,6 +21412,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -20378,6 +21499,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -20461,6 +21586,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -20542,6 +21671,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -20621,6 +21754,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -20700,6 +21837,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -20785,6 +21926,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -20870,6 +22015,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -20955,6 +22104,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -20990,6 +22143,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -21023,6 +22180,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -21108,6 +22269,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -21193,6 +22358,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -21278,6 +22447,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -21361,6 +22534,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -21444,6 +22621,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -21527,6 +22708,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -21610,6 +22795,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -21687,6 +22876,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -21762,6 +22955,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -21837,6 +23034,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -21920,6 +23121,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -22005,6 +23210,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -22090,6 +23299,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -22175,6 +23388,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -22248,6 +23465,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -22335,6 +23556,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -22424,6 +23649,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -22515,6 +23744,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -22610,6 +23843,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -22697,6 +23934,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -22790,6 +24031,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -22877,6 +24122,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -22964,6 +24213,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -23053,6 +24306,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -23142,6 +24399,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -23229,6 +24490,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -23308,6 +24573,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -23395,6 +24664,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -23482,6 +24755,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -23569,6 +24846,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -23660,6 +24941,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -23753,6 +25038,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -23842,6 +25131,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -23929,6 +25222,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -24018,6 +25315,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -24107,6 +25408,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -24196,6 +25501,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -24285,6 +25594,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -24374,6 +25687,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -24461,6 +25778,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -24550,6 +25871,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -24637,6 +25962,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -24722,6 +26051,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -24807,6 +26140,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -24898,6 +26235,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -24987,6 +26328,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -25074,6 +26419,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -25161,6 +26510,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -25250,6 +26603,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -25339,6 +26696,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -25426,6 +26787,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -25511,6 +26876,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -25598,6 +26967,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -25631,6 +27004,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -25720,6 +27097,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -25805,6 +27186,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -25890,6 +27275,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -25975,6 +27364,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -26062,6 +27455,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -26149,6 +27546,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -26236,6 +27637,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -26319,6 +27724,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -26408,6 +27817,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -26493,6 +27906,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -26582,6 +27999,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -26675,6 +28096,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -26760,6 +28185,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -26847,6 +28276,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -26932,6 +28365,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -27013,6 +28450,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -27098,6 +28539,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -27183,6 +28628,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -27268,6 +28717,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -27353,6 +28806,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -27440,6 +28897,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -27531,6 +28992,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -27618,6 +29083,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -27703,6 +29172,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -27788,6 +29261,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -27875,6 +29352,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -27958,6 +29439,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -28043,6 +29528,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -28128,6 +29617,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -28213,6 +29706,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -28298,6 +29795,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -28335,6 +29836,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -28424,6 +29929,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -28511,6 +30020,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -28596,6 +30109,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -28683,6 +30200,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -28770,6 +30291,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -28857,6 +30382,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -28944,6 +30473,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -29031,6 +30564,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -29116,6 +30653,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -29203,6 +30744,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -29290,6 +30835,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -29381,6 +30930,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -29472,6 +31025,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -29561,6 +31118,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -29648,6 +31209,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -29737,6 +31302,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -29826,6 +31395,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -29909,6 +31482,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -30030,6 +31607,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -30149,6 +31730,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -30246,6 +31831,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -30329,6 +31918,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -30428,6 +32021,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -30525,6 +32122,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -30606,6 +32207,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -30691,6 +32296,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -30780,6 +32389,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -30855,6 +32468,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -30960,6 +32577,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -31051,6 +32672,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -31128,6 +32753,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -31217,6 +32846,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -31306,6 +32939,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -31387,6 +33024,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -31474,6 +33115,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -31557,6 +33202,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -31644,6 +33293,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -31731,6 +33384,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -31816,6 +33473,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -31901,6 +33562,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -31978,6 +33643,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -32055,6 +33724,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -32088,6 +33761,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -32173,6 +33850,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -32258,6 +33939,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -32343,6 +34028,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -32430,6 +34119,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -32517,6 +34210,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -32598,6 +34295,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -32683,6 +34384,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -32762,6 +34467,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -32847,6 +34556,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -32930,6 +34643,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -33013,6 +34730,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -33102,6 +34823,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -33189,6 +34914,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -33278,6 +35007,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -33365,6 +35098,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -33446,6 +35183,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -33527,6 +35268,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -33608,6 +35353,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -33689,6 +35438,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -33768,6 +35521,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -33855,6 +35612,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -33940,6 +35701,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -34025,6 +35790,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -34110,6 +35879,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -34197,6 +35970,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -34280,6 +36057,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -34359,6 +36140,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -34428,6 +36213,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -34509,6 +36298,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -34590,6 +36383,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -34671,6 +36468,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -34708,6 +36509,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -34795,6 +36600,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -34882,6 +36691,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -34969,6 +36782,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -35056,6 +36873,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -35143,6 +36964,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -35230,6 +37055,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -35317,6 +37146,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -35406,6 +37239,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -35491,6 +37328,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -35526,6 +37367,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -35615,6 +37460,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -35704,6 +37553,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -35781,6 +37634,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -35868,6 +37725,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -35955,6 +37816,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -36042,6 +37907,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -36131,6 +38000,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -36204,6 +38077,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -36275,6 +38152,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -36308,6 +38189,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -36395,6 +38280,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -36470,6 +38359,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -36557,6 +38450,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -36632,6 +38529,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -36719,6 +38620,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -36802,6 +38707,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -36883,6 +38792,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -36972,6 +38885,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -37055,6 +38972,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -37138,6 +39059,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -37221,6 +39146,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -37296,6 +39225,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -37367,6 +39300,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -37438,6 +39375,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -37513,6 +39454,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -37588,6 +39533,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -37661,6 +39610,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -37738,6 +39691,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -37811,6 +39768,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -37884,6 +39845,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -37957,6 +39922,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -38030,6 +39999,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -38101,6 +40074,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -38172,6 +40149,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -38245,6 +40226,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -38316,6 +40301,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -38387,6 +40376,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -38460,6 +40453,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -38533,6 +40530,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -38600,6 +40601,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -38673,6 +40678,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -38744,6 +40753,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -38815,6 +40828,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -38890,6 +40907,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -38961,6 +40982,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -39032,6 +41057,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -39105,6 +41134,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -39178,6 +41211,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -39253,6 +41290,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -39326,6 +41367,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -39397,6 +41442,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -39468,6 +41517,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -39541,6 +41594,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #draft
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #P "Pending"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -39574,6 +41631,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -39771,6 +41832,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -39844,6 +41909,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -39923,6 +41992,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #draft
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #P "Pending"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -39956,6 +42029,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -40035,6 +42112,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -40108,6 +42189,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -40179,6 +42264,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -40200,6 +42289,8 @@ Description: "EDQM"
   * ^designation[=].value = "Epilezijalni rastvor"
   * ^designation[+].language = #cs-CZ
   * ^designation[=].value = "Epilezionální roztok"
+  * ^designation[+].language = #da-DK
+  * ^designation[=].value = "Opløsning til anvendelse på læsioner"
   * ^designation[+].language = #de-DE
   * ^designation[=].value = "Lösung zum Auftragen auf die Haut"
   * ^designation[+].language = #el-GR
@@ -40250,6 +42341,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -40325,6 +42420,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -40398,6 +42497,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -40471,6 +42574,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -40546,6 +42653,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -40621,6 +42732,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -40694,6 +42809,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -40773,6 +42892,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -40848,6 +42971,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -40927,6 +43054,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -41008,6 +43139,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -41073,6 +43208,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -41138,6 +43277,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -41205,6 +43348,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -41232,6 +43379,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -41305,6 +43456,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -41372,6 +43527,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -41441,6 +43600,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -41510,6 +43673,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -41581,6 +43748,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -41650,6 +43821,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -41719,6 +43894,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -41788,6 +43967,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -41857,6 +44040,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -41928,6 +44115,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -41997,6 +44188,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -42066,6 +44261,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -42137,6 +44336,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -42204,6 +44407,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -42277,6 +44484,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -42344,6 +44555,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -42415,6 +44630,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -42480,6 +44699,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -42545,6 +44768,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -42616,6 +44843,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -42687,6 +44918,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -42756,6 +44991,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -42831,6 +45070,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -42902,6 +45145,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -42973,6 +45220,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -43042,6 +45293,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -43109,6 +45364,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -43178,6 +45437,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -43245,6 +45508,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -43312,6 +45579,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -43381,6 +45652,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -43452,6 +45727,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -43519,6 +45798,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -43588,6 +45871,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -43657,6 +45944,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -43724,6 +46015,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -43791,6 +46086,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -43856,6 +46155,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -43925,6 +46228,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -43994,6 +46301,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -44059,6 +46370,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -44120,6 +46435,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -44185,6 +46504,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -44252,6 +46575,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -44319,6 +46646,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -44390,6 +46721,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -44455,6 +46790,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -44524,6 +46863,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -44591,6 +46934,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -44648,6 +46995,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -44667,6 +47018,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -44730,6 +47085,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -44793,6 +47152,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -44856,6 +47219,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -44919,6 +47286,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -44978,6 +47349,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -45041,6 +47416,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -45104,6 +47483,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -45167,6 +47550,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -45230,6 +47617,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -45291,6 +47682,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -45356,6 +47751,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -45421,6 +47820,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -45482,6 +47885,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -45541,6 +47948,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -45600,6 +48011,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -45663,6 +48078,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -45726,6 +48145,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -45783,6 +48206,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -45844,6 +48271,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -45903,6 +48334,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -45964,6 +48399,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -46017,6 +48456,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -46064,6 +48507,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -46121,6 +48568,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -46176,6 +48627,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -46255,6 +48710,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -46344,6 +48803,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -46427,6 +48890,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -46506,6 +48973,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -46585,6 +49056,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -46664,6 +49139,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -46749,6 +49228,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -46836,6 +49319,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -46909,6 +49396,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -46982,6 +49473,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -47059,6 +49554,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -47132,6 +49631,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -47205,6 +49708,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -47278,6 +49785,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -47323,6 +49834,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -47400,6 +49915,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -47449,6 +49968,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -47494,6 +50017,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -47573,6 +50100,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -47654,6 +50185,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -47739,6 +50274,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -47822,6 +50361,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -47903,6 +50446,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -47990,6 +50537,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -48069,6 +50620,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -48156,6 +50711,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -48237,6 +50796,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -48314,6 +50877,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -48391,6 +50958,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -48434,6 +51005,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -48525,6 +51100,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -48608,6 +51187,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -48649,6 +51232,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -48736,6 +51323,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -48817,6 +51408,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -48892,6 +51487,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -48979,6 +51578,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -49032,6 +51635,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -49109,6 +51716,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -49184,6 +51795,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -49265,6 +51880,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -49340,6 +51959,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -49417,6 +52040,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -49458,6 +52085,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -49501,6 +52132,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -49586,6 +52221,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -49673,6 +52312,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -49760,6 +52403,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -49843,6 +52490,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -49918,6 +52569,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -49993,6 +52648,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -50072,6 +52731,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -50149,6 +52812,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -50220,6 +52887,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -50295,6 +52966,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -50378,6 +53053,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -50453,6 +53132,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -50492,6 +53175,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -50569,6 +53256,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -50648,6 +53339,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -50729,6 +53424,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -50806,6 +53505,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -50887,6 +53590,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -50966,6 +53673,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -51045,6 +53756,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -51126,6 +53841,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -51215,6 +53934,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -51298,6 +54021,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -51383,6 +54110,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -51462,6 +54193,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -51541,6 +54276,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -51620,6 +54359,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -51711,6 +54454,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -51794,6 +54541,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -51873,6 +54624,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -51950,6 +54705,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -52031,6 +54790,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -52114,6 +54877,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -52191,6 +54958,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -52268,6 +55039,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -52347,6 +55122,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -52432,6 +55211,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -52511,6 +55294,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -52596,6 +55383,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -52669,6 +55460,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -52712,6 +55507,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -52801,6 +55600,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -52878,6 +55681,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -52961,6 +55768,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -53034,6 +55845,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -53107,6 +55922,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -53154,6 +55973,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -53223,6 +56046,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -53260,6 +56087,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -53345,6 +56176,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -53426,6 +56261,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -53511,6 +56350,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -53588,6 +56431,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -53633,6 +56480,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -53674,6 +56525,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -53767,6 +56622,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -53808,6 +56667,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -53879,6 +56742,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -53950,6 +56817,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -54029,6 +56900,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -54068,6 +56943,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -54141,6 +57020,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -54212,6 +57095,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -54283,6 +57170,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -54354,6 +57245,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -54423,6 +57318,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -54504,6 +57403,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -54589,6 +57492,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -54662,6 +57569,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -54743,6 +57654,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -54828,6 +57743,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -54919,6 +57838,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -55008,6 +57931,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -55091,6 +58018,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PDF "pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -55176,11 +58107,17 @@ Description: "EDQM"
 
 
 
+
+
 * #15001000 "Actuation" 
   * ^definition = "A unit of presentation used to represent the quantity of product that is administered following a single operation of a metered-dose pump, valve or other equivalent dosing mechanism."
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -55234,6 +58171,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -55293,6 +58234,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -55352,6 +58297,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -55411,6 +58360,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -55468,6 +58421,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -55527,6 +58484,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -55582,6 +58543,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -55641,6 +58606,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -55700,6 +58669,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -55759,6 +58732,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -55818,6 +58795,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -55875,6 +58856,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -55932,6 +58917,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -55987,6 +58976,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -56046,6 +59039,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -56099,6 +59096,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -56156,6 +59157,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -56215,6 +59220,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -56272,6 +59281,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -56331,6 +59344,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -56390,6 +59407,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -56449,6 +59470,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -56506,6 +59531,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -56561,6 +59590,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -56620,6 +59653,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -56679,6 +59716,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -56738,6 +59779,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -56795,6 +59840,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -56850,6 +59899,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -56909,6 +59962,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -56966,6 +60023,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -57025,6 +60086,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -57080,6 +60145,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -57139,6 +60208,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -57194,6 +60267,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -57253,6 +60330,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -57312,6 +60393,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -57369,6 +60454,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -57428,6 +60517,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -57487,6 +60580,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -57544,6 +60641,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -57603,6 +60704,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -57662,6 +60767,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -57721,6 +60830,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -57780,6 +60893,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -57839,6 +60956,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -57898,6 +61019,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -57957,6 +61082,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -58016,6 +61145,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -58071,6 +61204,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -58130,6 +61267,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -58187,6 +61328,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -58246,6 +61391,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -58305,6 +61454,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -58364,6 +61517,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -58381,6 +61538,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -58432,6 +61593,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -58477,6 +61642,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -58516,6 +61685,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #UOP "unit of presentation"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -58553,11 +61726,17 @@ Description: "EDQM"
 
 
 
+
+
 * #20001000 "Auricular use" 
   * ^definition = "Administration of a medicinal product to the ear."
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -58633,6 +61812,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -58704,6 +61887,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -58771,6 +61958,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -58844,6 +62035,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -58917,6 +62112,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -58988,6 +62187,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -59061,6 +62264,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -59134,6 +62341,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -59207,6 +62418,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -59280,6 +62495,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -59351,6 +62570,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -59424,6 +62647,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -59491,6 +62718,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -59562,6 +62793,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -59635,6 +62870,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -59706,6 +62945,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -59781,6 +63024,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -59854,6 +63101,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -59919,6 +63170,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -59980,6 +63235,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -60051,6 +63310,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -60122,6 +63385,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -60193,6 +63460,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -60264,6 +63535,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -60329,6 +63604,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -60402,6 +63681,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -60473,6 +63756,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -60546,6 +63833,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -60619,6 +63910,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -60692,6 +63987,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -60765,6 +64064,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -60830,6 +64133,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -60903,6 +64210,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -60968,6 +64279,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -61041,6 +64356,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -61112,6 +64431,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -61185,6 +64508,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -61248,6 +64575,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -61313,6 +64644,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -61386,6 +64721,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -61459,6 +64798,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -61532,6 +64875,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -61599,6 +64946,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -61660,6 +65011,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -61733,6 +65088,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -61806,6 +65165,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -61875,6 +65238,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -61948,6 +65315,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -62021,6 +65392,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -62092,6 +65467,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -62165,6 +65544,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -62238,6 +65621,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -62311,6 +65698,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -62372,6 +65763,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -62437,6 +65832,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -62494,6 +65893,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -62565,6 +65968,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -62638,6 +66045,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -62711,6 +66122,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -62782,6 +66197,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -62855,6 +66274,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -62928,6 +66351,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -63001,6 +66428,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -63074,6 +66505,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -63139,6 +66574,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -63212,6 +66651,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -63237,6 +66680,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -63310,6 +66757,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -63381,6 +66832,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -63454,6 +66909,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -63525,6 +66984,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -63598,6 +67061,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -63671,6 +67138,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -63744,6 +67215,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -63815,6 +67290,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -63888,6 +67367,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -63961,6 +67444,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -64034,6 +67521,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -64099,6 +67590,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -64162,6 +67657,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -64231,6 +67730,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -64302,6 +67805,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -64375,6 +67882,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -64440,6 +67951,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -64513,6 +68028,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -64586,6 +68105,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -64657,6 +68180,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -64730,6 +68257,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -64803,6 +68334,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -64876,6 +68411,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -64941,6 +68480,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -65010,6 +68553,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -65079,6 +68626,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -65152,6 +68703,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -65225,6 +68780,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -65298,6 +68857,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -65369,6 +68932,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -65440,6 +69007,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -65501,6 +69072,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -65560,6 +69135,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -65613,6 +69192,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -65670,6 +69253,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -65723,6 +69310,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -65776,6 +69367,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -65825,6 +69420,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -65870,6 +69469,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -65909,6 +69512,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -65936,6 +69543,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #ROA "route of administration"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -65957,11 +69568,17 @@ Description: "EDQM"
 
 
 
+
+
 * #0001 "Container" 
   * ^definition = ""
   * ^property[+].code = #class
   * ^property[=].valueCode = #PAC "packaging category"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -66063,6 +69680,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PAC "packaging category"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -66098,6 +69719,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PAC "packaging category"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -66183,11 +69808,17 @@ Description: "EDQM"
 
 
 
+
+
 * #13059000 "Unit-dose blister" 
   * ^definition = "Container consisting of two layers of which one is shaped to contain the individual unit, usually provided with perforations, the intention being to allow each individual unit to be separated for single unit administration. All the information required for blister packs must appear on each unit dose presentation. Blisters and strips are excluded."
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -66253,6 +69884,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -66320,6 +69955,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -66383,6 +70022,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -66448,6 +70091,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -66501,6 +70148,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -66514,6 +70165,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -66567,6 +70222,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -66624,6 +70283,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -66673,6 +70336,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -66718,6 +70385,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -66797,6 +70468,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -66878,6 +70553,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -66957,6 +70636,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -67036,6 +70719,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -67115,6 +70802,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -67194,6 +70885,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -67223,6 +70918,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -67310,6 +71009,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -67371,6 +71074,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -67446,6 +71153,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -67515,6 +71226,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -67592,6 +71307,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -67669,6 +71388,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -67742,6 +71465,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -67819,6 +71546,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -67896,6 +71627,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -67969,6 +71704,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -68054,6 +71793,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -68131,6 +71874,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -68200,6 +71947,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -68267,6 +72018,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -68294,6 +72049,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -68369,6 +72128,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -68444,6 +72207,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -68531,6 +72298,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -68632,6 +72403,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -68711,6 +72486,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -68778,6 +72557,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -68899,6 +72682,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -69010,6 +72797,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -69087,6 +72878,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -69154,6 +72949,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -69231,6 +73030,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -69308,6 +73111,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -69385,6 +73192,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CON "container"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -69462,11 +73273,17 @@ Description: "EDQM"
 
 
 
+
+
 * #13070000 "Valve" 
   * ^definition = "Closure that regulates the release of the contents from a container (e.g. a gas cylinder) by adjusting the opening of the exit duct, usually allowing a continuous flow of the contents out of the container; a device that controls the movement of the valve may be incorporated. 'Metering valve' and 'Spray valve' are excluded."
   * ^property[+].code = #class
   * ^property[=].valueCode = #CLO "closure"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -69530,6 +73347,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CLO "closure"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -69579,6 +73400,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CLO "closure"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -69658,6 +73483,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CLO "closure"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -69737,6 +73566,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CLO "closure"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -69816,6 +73649,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CLO "closure"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -69893,6 +73730,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CLO "closure"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -69970,6 +73811,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CLO "closure"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -70047,6 +73892,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CLO "closure"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -70124,6 +73973,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CLO "closure"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -70201,6 +74054,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CLO "closure"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -70278,6 +74135,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CLO "closure"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -70355,6 +74216,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CLO "closure"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -70432,11 +74297,17 @@ Description: "EDQM"
 
 
 
+
+
 * #13072000 "Oral applicator" 
   * ^definition = "Administration device for administering a liquid or semi-solid pharmaceutical form to the oral cavity. This term may be used to describe an oral syringe in cases where there is a risk of administration error, e.g. where a similar product is often administered by injection, such as with vaccines. It may contain one or more components necessary for the preparation of the final product (e.g. the solvent), but it does not contain the final preparation or all of its components; in such cases, use 'Pre-filled oral applicator' instead."
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -70500,6 +74371,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -70559,6 +74434,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -70636,6 +74515,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -70719,6 +74602,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -70794,6 +74681,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -70869,6 +74760,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -70948,6 +74843,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -71027,6 +74926,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -71104,6 +75007,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -71179,6 +75086,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -71242,6 +75153,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -71319,6 +75234,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -71392,6 +75311,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -71469,6 +75392,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -71542,6 +75469,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -71617,6 +75548,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -71686,6 +75621,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -71761,6 +75700,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -71838,6 +75781,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -71915,6 +75862,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -71984,6 +75935,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -72059,6 +76014,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -72136,6 +76095,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -72213,6 +76176,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -72290,6 +76257,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -72365,6 +76336,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -72442,6 +76417,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -72519,6 +76498,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -72588,6 +76571,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -72665,6 +76652,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -72742,6 +76733,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -72819,6 +76814,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -72896,6 +76895,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -72971,6 +76974,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -73048,6 +77055,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -73123,6 +77134,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -73196,6 +77211,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #DEV "administration device"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -73269,11 +77288,17 @@ Description: "EDQM"
 
 
 
+
+
 * #10114000 "Powder and solvent for oral solution" 
   * ^definition = "Powder (including freeze-dried powder) and solvent intended for the preparation of an oral solution by dissolving the powder in the solvent."
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -73355,6 +77380,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -73436,6 +77465,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -73501,6 +77534,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -73570,6 +77607,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -73651,6 +77692,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -73732,6 +77777,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -73811,6 +77860,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -73876,6 +77929,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -73963,6 +78020,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -74046,6 +78107,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -74125,6 +78190,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -74190,6 +78259,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -74253,6 +78326,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -74328,6 +78405,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -74407,6 +78488,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -74474,6 +78559,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -74553,6 +78642,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -74578,6 +78671,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -74659,6 +78756,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -74724,6 +78825,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -74785,6 +78890,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -74848,6 +78957,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -74911,6 +79024,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -74972,6 +79089,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -75033,6 +79154,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -75092,6 +79217,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -75151,6 +79280,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -75212,6 +79345,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -75275,6 +79412,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -75338,6 +79479,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -75391,6 +79536,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -75452,6 +79601,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -75515,6 +79668,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -75578,6 +79735,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -75641,6 +79802,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -75702,6 +79867,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -75763,6 +79932,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -75820,6 +79993,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -75875,6 +80052,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -75930,6 +80111,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -75985,6 +80170,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -76040,6 +80229,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -76095,6 +80288,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -76150,6 +80347,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -76203,6 +80404,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -76246,6 +80451,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -76323,6 +80532,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -76402,6 +80615,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -76467,6 +80684,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -76528,6 +80749,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -76607,6 +80832,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -76686,6 +80915,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -76757,6 +80990,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -76834,6 +81071,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -76903,6 +81144,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -76976,6 +81221,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -77053,6 +81302,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -77120,6 +81373,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -77191,6 +81448,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -77262,6 +81523,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -77337,6 +81602,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -77412,6 +81681,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -77485,6 +81758,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -77556,6 +81833,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -77631,6 +81912,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -77700,6 +81985,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -77775,6 +82064,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -77850,6 +82143,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -77923,6 +82220,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -77996,6 +82297,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -78069,6 +82374,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -78140,6 +82449,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -78221,6 +82534,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -78294,6 +82611,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -78367,6 +82688,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -78432,6 +82757,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -78501,6 +82830,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -78578,6 +82911,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -78649,6 +82986,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -78706,6 +83047,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -78783,6 +83128,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -78860,6 +83209,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -78939,6 +83292,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -79014,6 +83371,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CDF "combined pharmaceutical dose form"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -79091,11 +83452,17 @@ Description: "EDQM"
 
 
 
+
+
 * #11010 "Oral drops" 
   * ^definition = ""
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -79179,6 +83546,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -79262,6 +83633,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -79345,6 +83720,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -79424,6 +83803,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -79503,6 +83886,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -79582,6 +83969,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -79659,6 +84050,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -79734,6 +84129,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -79813,6 +84212,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -79886,6 +84289,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -79969,6 +84376,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -80042,6 +84453,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -80123,6 +84538,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -80208,6 +84627,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -80289,6 +84712,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -80368,6 +84795,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -80445,6 +84876,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -80522,6 +84957,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -80599,6 +85038,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -80678,6 +85121,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -80753,6 +85200,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -80834,6 +85285,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -80915,6 +85370,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -80996,6 +85455,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -81075,6 +85538,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -81156,6 +85623,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -81237,6 +85708,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -81318,6 +85793,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -81397,6 +85876,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -81478,6 +85961,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -81559,6 +86046,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -81640,6 +86131,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -81721,6 +86216,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -81816,6 +86315,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -81897,6 +86400,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -81968,6 +86475,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -82047,6 +86558,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -82110,6 +86625,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -82191,6 +86710,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -82272,6 +86795,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -82351,6 +86878,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -82430,6 +86961,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -82509,6 +87044,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -82584,6 +87123,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -82665,6 +87208,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -82682,6 +87229,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -82745,6 +87296,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -82802,6 +87357,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #PFT "patient-friendly term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -82821,11 +87380,17 @@ Description: "EDQM"
 
 
 
+
+
 * #11210500 "Solution for infusion in administration system" 
   * ^definition = "Medicinal product consisting of a solution for infusion presented in an administration system."
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -82895,6 +87460,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -82958,6 +87527,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -83025,6 +87598,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -83092,6 +87669,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -83155,6 +87736,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -83218,6 +87803,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -83281,6 +87870,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -83348,6 +87941,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -83411,6 +88008,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #V "Veterinary only" 
@@ -83470,6 +88071,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -83533,6 +88138,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -83596,6 +88205,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -83659,6 +88272,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -83722,6 +88339,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -83785,6 +88406,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -83854,6 +88479,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -83917,6 +88546,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -83980,6 +88613,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -84043,6 +88680,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -84102,6 +88743,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -84163,6 +88808,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -84224,6 +88873,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -84285,6 +88938,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -84344,6 +89001,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -84401,6 +89062,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -84460,6 +89125,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -84521,6 +89190,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -84576,6 +89249,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -84631,6 +89308,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -84686,6 +89367,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -84737,6 +89422,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -84792,6 +89481,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -84847,6 +89540,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -84918,6 +89615,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -84985,6 +89686,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -85054,6 +89759,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -85127,6 +89836,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -85196,6 +89909,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -85267,6 +89984,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -85336,6 +90057,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -85405,6 +90130,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -85474,6 +90203,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -85543,6 +90276,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -85612,6 +90349,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -85681,6 +90422,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -85750,6 +90495,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -85819,6 +90568,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -85888,6 +90641,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -85961,6 +90718,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -86030,6 +90791,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -86101,6 +90866,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -86170,6 +90939,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -86239,6 +91012,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -86268,6 +91045,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -86331,6 +91112,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -86394,6 +91179,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -86463,6 +91252,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -86532,6 +91325,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -86601,6 +91398,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -86670,6 +91471,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -86737,6 +91542,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -86812,6 +91621,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -86883,6 +91696,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -86960,6 +91777,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -87035,6 +91856,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -87112,6 +91937,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -87187,6 +92016,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -87212,6 +92045,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -87281,6 +92118,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #D "Deprecated"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -87350,6 +92191,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -87419,6 +92264,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -87488,6 +92337,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -87561,6 +92414,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -87630,6 +92487,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -87703,6 +92564,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -87772,6 +92637,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -87843,6 +92712,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -87918,6 +92791,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #R "Rejected"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -87941,6 +92818,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -88016,6 +92897,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -88089,6 +92974,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -88160,6 +93049,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMT "combined term"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -88231,11 +93124,17 @@ Description: "EDQM"
 
 
 
+
+
 * #14001000 "Cream + pessary" 
   * ^definition = "Combination package consisting of a cream and a pessary."
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMP "combination pack"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -88299,6 +93198,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMP "combination pack"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -88362,6 +93265,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMP "combination pack"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -88425,6 +93332,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMP "combination pack"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -88488,6 +93399,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMP "combination pack"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -88551,6 +93466,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMP "combination pack"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -88614,6 +93533,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMP "combination pack"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -88677,6 +93600,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMP "combination pack"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -88742,6 +93669,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMP "combination pack"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -88807,6 +93738,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMP "combination pack"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -88872,6 +93807,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMP "combination pack"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -88937,6 +93876,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMP "combination pack"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -89002,6 +93945,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMP "combination pack"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -89067,6 +94014,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMP "combination pack"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -89132,6 +94083,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMP "combination pack"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -89191,6 +94146,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMP "combination pack"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -89250,6 +94209,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMP "combination pack"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -89309,6 +94272,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMP "combination pack"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -89352,6 +94319,10 @@ Description: "EDQM"
   * ^property[+].code = #class
   * ^property[=].valueCode = #CMP "combination pack"
   * ^property[+].code = #status
+  * ^property[=].valueCode = #active
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = false
+  * ^property[+].code = #edqm-status
   * ^property[=].valueCode = #C "Current"
   * ^property[+].code = #domain
   * ^property[=].valueCode = #H+V "Human and Veterinary" 
@@ -89393,6 +94364,10 @@ Description: "EDQM"
   * ^designation[=].value = "Film tableta + granule"
   * ^designation[+].language = #sv-SE
   * ^designation[=].value = "Filmdragerad tablett + granulat"
+
+
+
+
 
 
 
