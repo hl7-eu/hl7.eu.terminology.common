@@ -1,0 +1,944 @@
+{
+  "date" : "Fri, 18 Dec, 2026 17:20:27 +0000",
+  "doco" : "For each file: start is seconds after start activity occurred. Length = milliseconds activity took",
+  "files" : [{
+    "name" : "/fsh-generated/resources/ImplementationGuide-hl7.eu.terminology.common.json",
+    "size" : 9493,
+    "processes" : [{
+      "activity" : "load",
+      "start" : 57,
+      "length" : 6
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 59,
+      "length" : 6
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 59,
+      "length" : 51
+    },
+    {
+      "activity" : "validate",
+      "start" : 87,
+      "length" : 2111
+    },
+    {
+      "activity" : "generate1",
+      "start" : 90,
+      "length" : 74
+    },
+    {
+      "activity" : "generate2",
+      "start" : 94,
+      "length" : 64
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 114,
+      "length" : 4
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 134,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/CodeSystem-atc.json",
+    "size" : 987875,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 55,
+      "length" : 48
+    },
+    {
+      "activity" : "load",
+      "start" : 56,
+      "length" : 233
+    },
+    {
+      "activity" : "load-configure",
+      "start" : 59,
+      "length" : 2
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 59,
+      "length" : 87
+    },
+    {
+      "activity" : "validate",
+      "start" : 59,
+      "length" : 1484
+    },
+    {
+      "activity" : "checkConformanceResources",
+      "start" : 89,
+      "length" : 4
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 89,
+      "length" : 10
+    },
+    {
+      "activity" : "generate1",
+      "start" : 90,
+      "length" : 557
+    },
+    {
+      "activity" : "generate2",
+      "start" : 94,
+      "length" : 3194
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 114,
+      "length" : 35
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 134,
+      "length" : 7
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/CodeSystem-edqm.json",
+    "size" : 4617442,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 55,
+      "length" : 200
+    },
+    {
+      "activity" : "load",
+      "start" : 56,
+      "length" : 912
+    },
+    {
+      "activity" : "load-configure",
+      "start" : 59,
+      "length" : 1
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 59,
+      "length" : 267
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 59,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 61,
+      "length" : 14847
+    },
+    {
+      "activity" : "validate",
+      "start" : 87,
+      "length" : 1
+    },
+    {
+      "activity" : "checkConformanceResources",
+      "start" : 89,
+      "length" : 1
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 89,
+      "length" : 45
+    },
+    {
+      "activity" : "generate1",
+      "start" : 90,
+      "length" : 1522
+    },
+    {
+      "activity" : "generate2",
+      "start" : 98,
+      "length" : 3831
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 114,
+      "length" : 153
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 134,
+      "length" : 15
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/CodeSystem-emdn.json",
+    "size" : 1286374,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 55,
+      "length" : 105
+    },
+    {
+      "activity" : "load",
+      "start" : 57,
+      "length" : 156
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 59,
+      "length" : 58
+    },
+    {
+      "activity" : "validate",
+      "start" : 76,
+      "length" : 371
+    },
+    {
+      "activity" : "checkConformanceResources",
+      "start" : 89,
+      "length" : 4
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 89,
+      "length" : 9
+    },
+    {
+      "activity" : "generate1",
+      "start" : 92,
+      "length" : 415
+    },
+    {
+      "activity" : "generate2",
+      "start" : 101,
+      "length" : 1305
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 114,
+      "length" : 38
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 134,
+      "length" : 7
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/CodeSystem-lab-localCs-eu-lab.json",
+    "size" : 1279,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 56,
+      "length" : 2
+    },
+    {
+      "activity" : "load",
+      "start" : 57,
+      "length" : 4
+    },
+    {
+      "activity" : "load-configure",
+      "start" : 59,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 76,
+      "length" : 13
+    },
+    {
+      "activity" : "generate1",
+      "start" : 92,
+      "length" : 7
+    },
+    {
+      "activity" : "generate2",
+      "start" : 103,
+      "length" : 32
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 114,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-eHDSILabStudyType.json",
+    "size" : 891,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 56,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 57,
+      "length" : 4
+    },
+    {
+      "activity" : "validate",
+      "start" : 76,
+      "length" : 295
+    },
+    {
+      "activity" : "generate1",
+      "start" : 92,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 103,
+      "length" : 184
+    },
+    {
+      "activity" : "makeDependencies",
+      "start" : 109,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-lab-certifiedRefMaterial-eu-lab.json",
+    "size" : 13209,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 56,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 57,
+      "length" : 5
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 59,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 76,
+      "length" : 399
+    },
+    {
+      "activity" : "generate1",
+      "start" : 92,
+      "length" : 11
+    },
+    {
+      "activity" : "generate2",
+      "start" : 103,
+      "length" : 304
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 114,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-lab-laterality-eu-lab.json",
+    "size" : 1471,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 56,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 57,
+      "length" : 3
+    },
+    {
+      "activity" : "validate",
+      "start" : 77,
+      "length" : 111
+    },
+    {
+      "activity" : "generate1",
+      "start" : 92,
+      "length" : 7
+    },
+    {
+      "activity" : "generate2",
+      "start" : 103,
+      "length" : 101
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-lab-obsCode-eu-lab.json",
+    "size" : 1361,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 56,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 57,
+      "length" : 2
+    },
+    {
+      "activity" : "validate",
+      "start" : 77,
+      "length" : 4
+    },
+    {
+      "activity" : "generate1",
+      "start" : 92,
+      "length" : 7
+    },
+    {
+      "activity" : "generate2",
+      "start" : 103,
+      "length" : 456
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-lab-obsCode-loinc-eu-lab.json",
+    "size" : 1224,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 56,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 57,
+      "length" : 2
+    },
+    {
+      "activity" : "validate",
+      "start" : 77,
+      "length" : 4
+    },
+    {
+      "activity" : "generate1",
+      "start" : 92,
+      "length" : 6
+    },
+    {
+      "activity" : "generate2",
+      "start" : 104,
+      "length" : 318
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 114,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-lab-obsCode-npu-eu-lab.json",
+    "size" : 1023,
+    "processes" : [{
+      "activity" : "load",
+      "start" : 57,
+      "length" : 2
+    },
+    {
+      "activity" : "validate",
+      "start" : 77,
+      "length" : 5784
+    },
+    {
+      "activity" : "generate1",
+      "start" : 92,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 104,
+      "length" : 345
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-lab-orderCodes-eu-lab.json",
+    "size" : 1745,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 56,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 57,
+      "length" : 2
+    },
+    {
+      "activity" : "validate",
+      "start" : 83,
+      "length" : 2757
+    },
+    {
+      "activity" : "generate1",
+      "start" : 92,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 104,
+      "length" : 429
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-lab-reportType-eu-lab.json",
+    "size" : 1321,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 56,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 57,
+      "length" : 2
+    },
+    {
+      "activity" : "validate",
+      "start" : 86,
+      "length" : 29
+    },
+    {
+      "activity" : "generate1",
+      "start" : 92,
+      "length" : 4
+    },
+    {
+      "activity" : "generate2",
+      "start" : 105,
+      "length" : 150
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-lab-siteQualifier-eu-lab.json",
+    "size" : 3629,
+    "processes" : [{
+      "activity" : "load",
+      "start" : 57,
+      "length" : 3
+    },
+    {
+      "activity" : "validate",
+      "start" : 86,
+      "length" : 130
+    },
+    {
+      "activity" : "generate1",
+      "start" : 92,
+      "length" : 4
+    },
+    {
+      "activity" : "generate2",
+      "start" : 105,
+      "length" : 157
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 114,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-lab-specialty-eu-lab.json",
+    "size" : 2265,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 56,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 57,
+      "length" : 2
+    },
+    {
+      "activity" : "validate",
+      "start" : 86,
+      "length" : 62
+    },
+    {
+      "activity" : "generate1",
+      "start" : 92,
+      "length" : 4
+    },
+    {
+      "activity" : "generate2",
+      "start" : 105,
+      "length" : 90
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-lab-speciesType-eu-vs.json",
+    "size" : 2107,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 56,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 57,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 86,
+      "length" : 61
+    },
+    {
+      "activity" : "generate1",
+      "start" : 92,
+      "length" : 4
+    },
+    {
+      "activity" : "generate2",
+      "start" : 105,
+      "length" : 93
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-lab-specimenAdditive-eu-lab.json",
+    "size" : 2985,
+    "processes" : [{
+      "activity" : "load",
+      "start" : 57,
+      "length" : 2
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 59,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 86,
+      "length" : 86
+    },
+    {
+      "activity" : "generate1",
+      "start" : 92,
+      "length" : 4
+    },
+    {
+      "activity" : "generate2",
+      "start" : 105,
+      "length" : 94
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-lab-specimenContainer-eu-lab.json",
+    "size" : 9082,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 56,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 57,
+      "length" : 2
+    },
+    {
+      "activity" : "validate",
+      "start" : 86,
+      "length" : 155
+    },
+    {
+      "activity" : "generate1",
+      "start" : 92,
+      "length" : 6
+    },
+    {
+      "activity" : "generate2",
+      "start" : 105,
+      "length" : 105
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 114,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-lab-specimenType-eu-lab.json",
+    "size" : 50658,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 56,
+      "length" : 2
+    },
+    {
+      "activity" : "load",
+      "start" : 57,
+      "length" : 10
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 59,
+      "length" : 3
+    },
+    {
+      "activity" : "validate",
+      "start" : 86,
+      "length" : 314
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 89,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 92,
+      "length" : 16
+    },
+    {
+      "activity" : "generate2",
+      "start" : 106,
+      "length" : 360
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 114,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-lab-studyType-eu-lab.json",
+    "size" : 2422,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 56,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 57,
+      "length" : 3
+    },
+    {
+      "activity" : "validate",
+      "start" : 86,
+      "length" : 70
+    },
+    {
+      "activity" : "generate1",
+      "start" : 92,
+      "length" : 4
+    },
+    {
+      "activity" : "generate2",
+      "start" : 106,
+      "length" : 92
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-lab-technique-eu-lab.json",
+    "size" : 10951,
+    "processes" : [{
+      "activity" : "load",
+      "start" : 57,
+      "length" : 2
+    },
+    {
+      "activity" : "validate",
+      "start" : 86,
+      "length" : 142
+    },
+    {
+      "activity" : "generate1",
+      "start" : 92,
+      "length" : 6
+    },
+    {
+      "activity" : "generate2",
+      "start" : 106,
+      "length" : 118
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 114,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-results-blood-group-uv-ips.json",
+    "size" : 2642,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 56,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 57,
+      "length" : 4
+    },
+    {
+      "activity" : "validate",
+      "start" : 87,
+      "length" : 236
+    },
+    {
+      "activity" : "generate1",
+      "start" : 92,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 106,
+      "length" : 150
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-results-coded-values-laboratory-uv-ips.json",
+    "size" : 3098,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 56,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 57,
+      "length" : 2
+    },
+    {
+      "activity" : "validate",
+      "start" : 87,
+      "length" : 6
+    },
+    {
+      "activity" : "generate1",
+      "start" : 92,
+      "length" : 6
+    },
+    {
+      "activity" : "generate2",
+      "start" : 106,
+      "length" : 745
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-results-microorganism-uv-ips.json",
+    "size" : 5561,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 56,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 57,
+      "length" : 3
+    },
+    {
+      "activity" : "validate",
+      "start" : 87,
+      "length" : 303
+    },
+    {
+      "activity" : "generate1",
+      "start" : 92,
+      "length" : 7
+    },
+    {
+      "activity" : "generate2",
+      "start" : 107,
+      "length" : 482
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 114,
+      "length" : 1
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 134,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-results-presence-absence-uv-ips.json",
+    "size" : 2952,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 56,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 57,
+      "length" : 1
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 59,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 87,
+      "length" : 56
+    },
+    {
+      "activity" : "generate1",
+      "start" : 92,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 107,
+      "length" : 125
+    }]
+  },
+  {
+    "name" : "/fsh-generated/includes/fsh-link-references.md",
+    "size" : 1421,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 108,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/fsh-generated/includes/menu.xml",
+    "size" : 1246,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 108,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/index.md",
+    "size" : 51,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 108,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/temp/pages/_includes/artifacts.xml",
+    "size" : 216
+  },
+  {
+    "name" : "/temp/pages/_includes/fragment-artifacts-table.html",
+    "size" : 4240,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 108,
+      "length" : 1
+    },
+    {
+      "activity" : "generateExampleZip",
+      "start" : 112,
+      "length" : 1
+    }]
+  }]
+}
